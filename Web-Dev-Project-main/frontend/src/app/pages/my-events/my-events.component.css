@@ -1,0 +1,9 @@
+.back-button {
+  margin: 15px 0;
+  display: inline-block;
+}
+
+.event-card {
+  margin: 10px 0;
+  padding: 10px;
+}

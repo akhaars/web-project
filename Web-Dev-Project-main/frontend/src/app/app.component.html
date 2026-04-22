@@ -1,0 +1,6 @@
+<mat-toolbar color="primary">
+  <span style="flex: 1 1 auto">Event Planner</span>
+  <button mat-button *ngIf="isLoggedIn()" (click)="logout()">Logout</button>
+</mat-toolbar>
+
+<router-outlet></router-outlet>

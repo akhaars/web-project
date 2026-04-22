@@ -1,0 +1,39 @@
+<a routerLink="/events" mat-button style="margin-bottom: 15px;">← Back to Events</a>
+
+
+<mat-card>
+  <mat-card-title>Create New Event</mat-card-title>
+  <mat-card-content>
+    <form (submit)="createEvent()">
+      <mat-form-field class="full-width">
+        <input matInput placeholder="Title" [(ngModel)]="title" name="title" required />
+      </mat-form-field>
+
+      <mat-form-field class="full-width">
+        <textarea matInput placeholder="Description" [(ngModel)]="description" name="description" required></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" style="width: 100%">
+  <mat-label>Date</mat-label>
+  <input matInput [matDatepicker]="picker" [(ngModel)]="date" name = "date" type = "date" />
+  <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+  <mat-datepicker #picker></mat-datepicker>
+</mat-form-field>
+
+
+      <mat-form-field class="full-width">
+        <input matInput placeholder="Location" [(ngModel)]="location" name="location" required />
+      </mat-form-field>
+
+      <mat-form-field class="full-width">
+        <mat-select placeholder="Category" [(ngModel)]="category" name="category" required>
+          <mat-option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit">Create</button>
+    </form>
+
+    <p *ngIf="error" style="color:red; margin-top: 10px;">{{ error }}</p>
+  </mat-card-content>
+</mat-card>

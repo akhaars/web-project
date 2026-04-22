@@ -1,0 +1,56 @@
+
+
+<div style="padding: 16px">
+  <h2>Events</h2>
+
+  <div style="margin-bottom: 16px;">
+    <a routerLink="/create" mat-button color="primary">➕ Create Event</a>
+    <a routerLink="/my-events" mat-button color="accent">📅 My Events</a>
+    <mat-checkbox [(ngModel)]="showUpcomingOnly" (change)="toggleUpcoming()">
+      Show Upcoming Only
+    </mat-checkbox>
+  </div>
+
+  <mat-progress-spinner *ngIf="!events.length && !error" mode="indeterminate"></mat-progress-spinner>
+
+  <mat-accordion *ngIf="events.length">
+    <mat-expansion-panel *ngFor="let event of events">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          {{ event.title }}
+        </mat-panel-title>
+        <mat-panel-description>
+          {{ event.date | date: 'medium' }}
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+
+      <p>{{ event.description }}</p>
+      <p>📍 {{ event.location }}</p>
+
+      <button mat-button color="warn" (click)="like(event.id)">
+        ❤️ Like ({{ event.likes }})
+      </button>
+      <button mat-button color="primary" (click)="attend(event.id)">
+        ✅ I'm going!
+      </button>
+
+      <div *ngIf="attendeesMap[event.id]">
+        <strong>👥 Going:</strong>
+        <mat-list dense>
+          <mat-list-item *ngFor="let name of attendeesMap[event.id]">
+            {{ name }}
+          </mat-list-item>
+        </mat-list>
+      </div>
+
+      <div *ngIf="event.creator_username === currentUser" style="margin-top: 8px;">
+        <button mat-raised-button color="warn" (click)="deleteEvent(event.id)">
+          🗑 Delete
+        </button>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <p *ngIf="message" style="color: green">{{ message }}</p>
+  <p *ngIf="error" style="color: red">{{ error }}</p>
+</div>
